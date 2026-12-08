@@ -555,6 +555,7 @@ textarea {
   }
 
   .project-visual-fala {
+    max-width: 100%;
     min-height: 19rem;
   }
 

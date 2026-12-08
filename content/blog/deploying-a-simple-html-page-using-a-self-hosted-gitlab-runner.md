@@ -185,11 +185,3 @@ It starts with **one file, one push, one automated deployment**.
 Once you understand this flow, everything else (Docker, cloud runners, pipelines) makes sense.
 
 If you’re learning DevOps: **this is the right place to start.**
-
-If you want, I can:
-
-* Rewrite this for [**Dev.to**](http://Dev.to) **/ Medium tone**
-    
-* Add **architecture diagrams**
-    
-* Add **rollback support**

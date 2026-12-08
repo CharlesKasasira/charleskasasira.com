@@ -1,0 +1,59 @@
+.block {
+  overflow: hidden;
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-panel);
+  background: var(--site-code-background);
+  color: var(--site-code-foreground);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.5rem 0.25rem 1.25rem;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.language {
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  min-width: 5rem;
+  min-height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--site-radius-inline);
+  padding: 0.5rem 0.75rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.copy:focus-visible,
+.block .code:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.copy:disabled {
+  cursor: wait;
+}
+
+.block .code {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.error {
+  display: block;
+  padding: 0 1.25rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}

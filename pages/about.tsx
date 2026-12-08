@@ -9,12 +9,30 @@ const skills = [
   "Developer education",
 ];
 
-const timeline = [
-  { org: "RENU", role: "Software Engineer | DevOps", date: "Present" },
-  { org: "RENU", role: "Intern", date: "Aug 2023" },
-  { org: "Ablestate", role: "Frontend Developer", date: "May 2023" },
-  { org: "WHD", role: "Graphics Designer", date: "Sept 2020" },
-  { org: "Byte Of Hope", role: "Founding Member", date: "June 2019" },
+const experience = [
+  {
+    org: "RENU",
+    roles: [
+      { title: "Engineer - Software | DevOps", dates: "Aug 2024 – Present" },
+      {
+        title: "Systems & Software - Graduate Trainee",
+        dates: "Feb 2024 – Aug 2024",
+      },
+      { title: "Technical Department - Intern", dates: "Jun 2023 – Feb 2024" },
+    ],
+  },
+  {
+    org: "Ablestate",
+    roles: [{ title: "Full-stack Developer", dates: "Oct 2021 – Aug 2023" }],
+  },
+  {
+    org: "WHD Technologies",
+    roles: [{ title: "Graphic Designer", dates: "Jul 2020 – Sep 2020" }],
+  },
+  {
+    org: "Byte Of Hope",
+    roles: [{ title: "Founding Member", dates: "Jun 2019" }],
+  },
 ];
 
 const certifications = [
@@ -89,19 +107,28 @@ export default function About() {
             <b>Where I have worked</b>
           </div>
           <ol>
-            {timeline.map((item, index) => (
+            {experience.map((item, index) => (
               <li
-                key={item.org + item.role}
-                className="grid gap-3 border-b border-[var(--site-rule)] py-5 sm:grid-cols-[3.75rem_1fr_1fr_auto] sm:items-baseline sm:gap-5"
+                key={item.org}
+                className="grid gap-3 border-b border-[var(--site-rule)] py-6 sm:grid-cols-[3.75rem_minmax(10rem,1fr)_minmax(0,1.5fr)] sm:items-start sm:gap-5"
               >
-                <span className="text-sm text-[var(--site-muted)]">
+                <span className="pt-1 text-sm text-[var(--site-muted)]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <strong className="text-2xl font-medium tracking-[-0.02em]">
                   {item.org}
                 </strong>
-                <span className="text-[var(--site-muted)]">{item.role}</span>
-                <span className="studio-caption">{item.date}</span>
+                <ul className="space-y-4">
+                  {item.roles.map((role) => (
+                    <li
+                      key={role.title}
+                      className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-5"
+                    >
+                      <span className="text-[var(--site-muted)]">{role.title}</span>
+                      <span className="studio-caption sm:text-right">{role.dates}</span>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>
