@@ -1,4 +1,5 @@
 import Container from "components/Container";
+import CodeBlock from "components/CodeBlock";
 import { getAllPosts, getPostBySlug } from "lib/blog";
 import type { BlogPost, BlogPostSummary } from "lib/blog-shared";
 import { formatPostDate } from "lib/blog-shared";
@@ -43,6 +44,7 @@ export default function PostPage({ post, nextPost }: PostPageProps) {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
               a: ({ href, children, ...props }) => {
                 const external = href?.startsWith("http");
                 return (
